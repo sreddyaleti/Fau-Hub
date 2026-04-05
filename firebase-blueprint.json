@@ -1,0 +1,104 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Accommodation": {
+      "title": "Accommodation",
+      "description": "Housing listing",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "location": { "type": "string" },
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorPhoto": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "imageUrl": { "type": "string" },
+        "type": { "type": "string" }
+      },
+      "required": ["title", "price", "authorUid"]
+    },
+    "MarketItem": {
+      "title": "MarketItem",
+      "description": "Item for sale",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorPhoto": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "imageUrl": { "type": "string" },
+        "category": { "type": "string" }
+      },
+      "required": ["title", "price", "authorUid"]
+    },
+    "ForumPost": {
+      "title": "ForumPost",
+      "description": "Question or suggestion",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorPhoto": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "type": { "type": "string", "enum": ["question", "suggestion"] },
+        "likesCount": { "type": "number" }
+      },
+      "required": ["title", "content", "authorUid", "type"]
+    },
+    "Presence": {
+      "title": "Presence",
+      "description": "User online status",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "lastSeen": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "lastSeen"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "accommodations/{id}": {
+      "schema": "Accommodation",
+      "description": "Accommodation listings"
+    },
+    "marketplace/{id}": {
+      "schema": "MarketItem",
+      "description": "Marketplace items"
+    },
+    "forum/{id}": {
+      "schema": "ForumPost",
+      "description": "Forum posts"
+    },
+    "presence/{userId}": {
+      "schema": "Presence",
+      "description": "User presence tracking"
+    }
+  }
+}
